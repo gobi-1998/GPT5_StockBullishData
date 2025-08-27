@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bullish Stock Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="https://em-content.zobj.net/source/microsoft-teams/363/chart-increasing_1f4c8.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="https://em-content.zobj.net/source/microsoft-teams/363/chart-increasing_1f4c8.png" alt="logo" />
+        <h1>Bullish Stock Dashboard</h1>
+      </div>
+      <div class="meta">
+        <span>Last updated:</span>
+        <strong id="lastUpdated">--:--:--</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <div class="segmented" role="tablist" aria-label="filters">
+        <button class="seg-btn active" data-filter="all">All</button>
+        <button class="seg-btn" data-filter="gainer">Gainers</button>
+        <button class="seg-btn" data-filter="high">High Volume</button>
+        <button class="seg-btn" data-filter="both">Both</button>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <span class="icon">🔍</span>
+          <input id="search" type="text" placeholder="Search stock..." />
+        </div>
+
+        <label class="sort">
+          <span class="sort-label">Sort:</span>
+          <select id="sort" aria-label="Sort">
+            <option value="name">Name</option>
+            <option value="ltp">Price</option>
+            <option value="change">% Change</option>
+            <option value="volume">Volume</option>
+            <option value="score">Strength</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section id="stats" class="stats">
+      <div class="pill">All: <strong id="countAll">0</strong></div>
+      <div class="pill pill-green">Bullish: <strong id="countBull">0</strong></div>
+      <div class="pill pill-amber">Watchlist: <strong id="countWatch">0</strong></div>
+      <div class="pill pill-gray">Not bullish: <strong id="countNot">0</strong></div>
+    </section>
+
+    <section id="grid" class="grid" aria-live="polite">
+      <!-- cards rendered here -->
+    </section>
+
+    <div id="empty" class="empty hidden">
+      <div class="empty-card">
+        <div class="empty-emoji">🤷‍♂️</div>
+        <div class="empty-title">No matching results</div>
+        <div class="empty-sub">Try a different filter or search term.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container footer">
+    <small>🔄 Auto-refreshes every 10 minutes</small>
+  </footer>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
